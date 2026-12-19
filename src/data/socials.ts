@@ -15,8 +15,8 @@ export const socials: SocialLink[] = [
   },
   {
     name: "Email",
-    href: "mailto:sachin.zieho24@[domain]",
-    handle: "sachin.zieho24@[domain]",
+    href: "mailto:sachin.zieho24@gmail.com",
+    handle: "sachin.zieho24@gmail.com",
     icon: "mail",
   },
 ];

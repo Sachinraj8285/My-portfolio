@@ -5,7 +5,7 @@ export const profile = {
   location: "Delhi NCR, India",
   timezone: "IST (UTC+5:30)",
   availability: "Frontend Developer · React & Redux Toolkit",
-  email: "sachin.zieho24@[domain]",
+  email: "sachin.zieho24@gmail.com",
   githubUrl: "https://github.com/Sachinraj8285",
   linkedinUrl: "https://www.linkedin.com/in/sachin-raj-49403225b",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
