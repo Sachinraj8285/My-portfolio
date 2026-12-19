@@ -2,24 +2,38 @@ import type { SkillGroup } from "@/types";
 
 export const skillGroups: SkillGroup[] = [
   {
-    category: "Frontend",
-    description: "Core languages, UI library, and web fundamentals.",
+    category: "Languages",
+    description: "Core web languages for clean, responsive UI and logic.",
+    items: ["JavaScript (ES6+)", "HTML5", "CSS3"],
+  },
+  {
+    category: "Frameworks & Libraries",
+    description: "Fullstack MERN architecture and predictable state layers.",
     items: [
-      "React",
-      "JavaScript (ES6+)",
-      "HTML5",
-      "CSS3",
-      "[Tailwind CSS agar use karte ho]",
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "Redux Toolkit",
+      "RTK Query",
+      "MERN Stack",
     ],
   },
   {
-    category: "State & Data",
-    description: "Predictable client state and API data fetching.",
-    items: ["Redux Toolkit", "RTK Query", "REST APIs"],
+    category: "Databases & Edge",
+    description: "Document storage, APIs, and serverless edge proxies.",
+    items: ["MongoDB", "REST APIs", "Cloudflare Workers"],
   },
   {
-    category: "Tools",
-    description: "Daily development, versioning, and API workflow.",
-    items: ["Git", "GitHub", "Vite", "Postman", "[aur jo use karte ho]"],
+    category: "Tools & Concepts",
+    description: "Daily engineering workflow and architectural practices.",
+    items: [
+      "Git",
+      "GitHub",
+      "Vite",
+      "Postman",
+      "State Management",
+      "Component-Based Architecture",
+      "Responsive UI",
+    ],
   },
 ];

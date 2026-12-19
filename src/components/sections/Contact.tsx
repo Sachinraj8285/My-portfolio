@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Check, Copy, Send } from "lucide-react";
+import { Check, Copy, Phone, Send } from "lucide-react";
 import { profile } from "@/data/profile";
 import { socials } from "@/data/socials";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -72,181 +72,194 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="relative scroll-mt-20 overflow-hidden py-20 sm:py-28">
+    <section
+      id="contact"
+      className="relative scroll-mt-24 overflow-hidden py-20 sm:py-28"
+    >
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-80 bg-[radial-gradient(ellipse_55%_60%_at_50%_100%,rgba(59,130,246,0.14),rgba(139,92,246,0.1)_45%,transparent_75%)]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-96 bg-[radial-gradient(ellipse_55%_65%_at_50%_100%,rgba(59,130,246,0.16),rgba(139,92,246,0.12)_45%,transparent_75%)]"
         aria-hidden="true"
       />
 
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-5">
-            <SectionHeading
-              index="06"
-              label="Contact"
-              title="Let's work together."
-              description="Open to frontend developer opportunities, collaborations, and SaaS/CRM projects."
-            />
+        <div className="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+            <Reveal className="lg:col-span-5">
+              <SectionHeading
+                index="06"
+                label="Contact"
+                title="Let's build something great together."
+                description="Open to Fullstack & Frontend Developer opportunities, freelance projects, and product collaborations."
+              />
 
-            <div className="mt-8 space-y-4">
-              <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#0d0f17] p-3.5 pl-4 transition-colors hover:border-blue-400/35">
-                <div className="min-w-0">
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
-                    Direct Email
-                  </p>
-                  <p className="truncate text-sm font-medium text-slate-100">
-                    {profile.email}
-                  </p>
+              <div className="mt-8 space-y-3.5">
+                <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-black/25 p-3.5 pl-4">
+                  <div className="min-w-0">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
+                      Direct Email
+                    </p>
+                    <p className="truncate text-sm font-medium text-slate-100">
+                      {profile.email}
+                    </p>
+                  </div>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </Button>
                 </div>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={handleCopyEmail}
-                  aria-label="Copy email address"
+
+                <a
+                  href={profile.phoneHref}
+                  className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-black/25 p-4 transition-colors hover:border-blue-400/35"
                 >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </Button>
-              </div>
+                  <div className="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.04] text-cyan-300">
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
+                      Phone
+                    </p>
+                    <p className="text-sm font-medium text-slate-100">
+                      {profile.phone}
+                    </p>
+                  </div>
+                </a>
 
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0d0f17] p-4">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
-                  Location & Timezone
-                </p>
-                <p className="mt-1 text-sm text-slate-300">
-                  {profile.location} · {profile.timezone}
-                </p>
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {socials.map((social) => (
+                    <a
+                      key={social.name}
+                      href={social.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${social.name} (opens in a new tab)`}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/[0.09] bg-white/[0.03] px-4 py-2 text-xs font-medium text-slate-200 transition-colors hover:border-blue-400/40 hover:bg-blue-500/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+                    >
+                      <SocialIcon icon={social.icon} className="h-3.5 w-3.5" />
+                      <span>{social.name}</span>
+                    </a>
+                  ))}
+                </div>
               </div>
+            </Reveal>
 
-              <div className="flex flex-wrap gap-2 pt-2">
-                {socials.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${social.name} (opens in a new tab)`}
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#0d0f17] px-3.5 py-2 text-xs text-slate-300 transition-colors hover:border-blue-400/40 hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
-                  >
-                    <SocialIcon icon={social.icon} className="h-3.5 w-3.5" />
-                    <span>{social.name}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </Reveal>
+            <Reveal delay={0.08} className="lg:col-span-7">
+              <form
+                onSubmit={handleSubmit}
+                className="rounded-2xl border border-white/[0.08] bg-black/30 p-6 sm:p-7"
+                noValidate
+              >
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="mb-2 block font-mono text-[11px] uppercase tracking-[0.14em] text-slate-400"
+                    >
+                      Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      name="name"
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Your name"
+                      className="h-11 w-full rounded-xl border border-white/[0.09] bg-white/[0.03] px-3.5 text-sm text-slate-100 placeholder:text-slate-600 transition-colors focus:border-blue-400/70 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    />
+                  </div>
 
-          <Reveal delay={0.08} className="lg:col-span-7">
-            <form
-              onSubmit={handleSubmit}
-              className="rounded-2xl border border-white/[0.08] bg-[#0d0f17]/95 p-6 shadow-[0_0_50px_-25px_rgba(139,92,246,0.45)] sm:p-8"
-              noValidate
-            >
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="mb-2 block font-mono text-[11px] uppercase tracking-[0.14em] text-slate-400"
+                    >
+                      Email
+                    </label>
+                    <input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@company.com"
+                      className="h-11 w-full rounded-xl border border-white/[0.09] bg-white/[0.03] px-3.5 text-sm text-slate-100 placeholder:text-slate-600 transition-colors focus:border-blue-400/70 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    />
+                  </div>
+                </div>
+
+                <div className="mt-5">
                   <label
-                    htmlFor="contact-name"
-                    className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-slate-400"
+                    htmlFor="contact-message"
+                    className="mb-2 block font-mono text-[11px] uppercase tracking-[0.14em] text-slate-400"
                   >
-                    Name
+                    Message
                   </label>
-                  <input
-                    id="contact-name"
-                    name="name"
-                    type="text"
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={5}
                     required
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Your name"
-                    className="h-11 w-full rounded-lg border border-white/[0.08] bg-[#06070a] px-3.5 text-sm text-slate-100 placeholder:text-slate-600 transition-colors focus:border-blue-400/70 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Tell me about the role or project..."
+                    className="w-full resize-none rounded-xl border border-white/[0.09] bg-white/[0.03] px-3.5 py-3 text-sm text-slate-100 placeholder:text-slate-600 transition-colors focus:border-blue-400/70 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                   />
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="contact-email"
-                    className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-slate-400"
+                {submitState.status === "error" ? (
+                  <p
+                    role="alert"
+                    className="mt-4 rounded-xl border border-red-500/25 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-300"
                   >
-                    Email
-                  </label>
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.com"
-                    className="h-11 w-full rounded-lg border border-white/[0.08] bg-[#06070a] px-3.5 text-sm text-slate-100 placeholder:text-slate-600 transition-colors focus:border-blue-400/70 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
-                  />
+                    {submitState.message}
+                  </p>
+                ) : null}
+
+                {submitState.status === "success" ? (
+                  <p
+                    role="status"
+                    className="mt-4 rounded-xl border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-2.5 text-xs text-cyan-200"
+                  >
+                    {submitState.message}
+                  </p>
+                ) : null}
+
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                  <p className="text-xs text-slate-500">
+                    {profile.location} · {profile.timezone}
+                  </p>
+                  <Button
+                    type="submit"
+                    size="lg"
+                    disabled={submitState.status === "submitting"}
+                  >
+                    <Send className="h-4 w-4" aria-hidden="true" />
+                    <span>
+                      {submitState.status === "submitting"
+                        ? "Sending..."
+                        : "Send Message"}
+                    </span>
+                  </Button>
                 </div>
-              </div>
-
-              <div className="mt-5">
-                <label
-                  htmlFor="contact-message"
-                  className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-slate-400"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  rows={5}
-                  required
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell me about the role or project..."
-                  className="w-full resize-none rounded-lg border border-white/[0.08] bg-[#06070a] px-3.5 py-3 text-sm text-slate-100 placeholder:text-slate-600 transition-colors focus:border-blue-400/70 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
-                />
-              </div>
-
-              {submitState.status === "error" ? (
-                <p
-                  role="alert"
-                  className="mt-4 rounded-lg border border-red-500/25 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-300"
-                >
-                  {submitState.message}
-                </p>
-              ) : null}
-
-              {submitState.status === "success" ? (
-                <p
-                  role="status"
-                  className="mt-4 rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-2.5 text-xs text-cyan-200"
-                >
-                  {submitState.message}
-                </p>
-              ) : null}
-
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-                <p className="text-xs text-slate-500">
-                  Validated via API route
-                </p>
-                <Button
-                  type="submit"
-                  size="lg"
-                  disabled={submitState.status === "submitting"}
-                >
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>
-                    {submitState.status === "submitting"
-                      ? "Sending..."
-                      : "Send Message"}
-                  </span>
-                </Button>
-              </div>
-            </form>
-          </Reveal>
+              </form>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>

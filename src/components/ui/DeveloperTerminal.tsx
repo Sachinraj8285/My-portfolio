@@ -13,33 +13,34 @@ const commands: { key: CommandKey; cmd: string; output: string[] }[] = [
     output: [
       `${profile.name} — ${profile.role}`,
       `Based in ${profile.location}`,
-      "Focus: Real-world SaaS & CRM products with React & Redux Toolkit.",
+      "Focus: MERN Stack, Sales CRMs, SaaS platforms & Redux Toolkit.",
     ],
   },
   {
     key: "stack",
     cmd: "cat stack.json",
     output: [
-      '{ "frontend": ["React", "JavaScript (ES6+)", "HTML5", "CSS3"],',
-      '  "state":    ["Redux Toolkit", "RTK Query", "REST APIs"],',
-      '  "tools":    ["Git", "GitHub", "Vite", "Postman"] }',
+      '{ "mern":  ["MongoDB", "Express.js", "React.js", "Node.js"],',
+      '  "state": ["Redux Toolkit", "RTK Query", "REST APIs"],',
+      '  "tools": ["Git", "GitHub", "Vite", "Postman", "Cloudflare Workers"] }',
     ],
   },
   {
     key: "education",
     cmd: "ls education/",
     output: [
-      "MCA — IGNOU (Pursuing)",
-      "BCA — MERI, Janakpuri, Delhi (2024)",
+      "Master of Computer Applications (MCA) — IGNOU (Pursuing)",
+      "Bachelor of Computer Applications (BCA) — MERI, Janakpuri, Delhi (2024)",
     ],
   },
   {
     key: "contact",
-    cmd: "echo $LINKS",
+    cmd: "echo $CONTACT",
     output: [
+      `Phone:    ${profile.phone}`,
+      `Email:    ${profile.email}`,
       `LinkedIn: ${profile.linkedinUrl}`,
       `GitHub:   ${profile.githubUrl}`,
-      `Email:    ${profile.email}`,
     ],
   },
 ];
@@ -49,12 +50,12 @@ export function DeveloperTerminal() {
   const current = commands.find((c) => c.key === active) ?? commands[0];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0c13] shadow-[0_0_40px_-20px_rgba(59,130,246,0.35)]">
-      <div className="flex items-center justify-between border-b border-white/[0.06] bg-[#0f121d] px-4 py-2.5">
+    <div className="glass-panel overflow-hidden rounded-2xl">
+      <div className="flex items-center justify-between border-b border-white/[0.06] bg-white/[0.02] px-4 py-3">
         <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="h-2.5 w-2.5 rounded-full bg-blue-500/60" />
-          <span className="h-2.5 w-2.5 rounded-full bg-violet-500/60" />
-          <span className="h-2.5 w-2.5 rounded-full bg-cyan-400/60" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
         </div>
         <span className="font-mono text-[11px] text-slate-500">
           {profile.brand} ~ %
@@ -62,7 +63,7 @@ export function DeveloperTerminal() {
       </div>
 
       <div
-        className="flex flex-wrap gap-1.5 border-b border-white/[0.06] bg-[#0c0f18] px-3 py-2"
+        className="flex flex-wrap gap-1.5 border-b border-white/[0.06] bg-black/20 px-3 py-2.5"
         role="tablist"
         aria-label="Interactive terminal commands"
       >
@@ -75,10 +76,10 @@ export function DeveloperTerminal() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActive(item.key)}
-              className={`cursor-pointer rounded-md px-2.5 py-1 font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 ${
+              className={`cursor-pointer rounded-full px-3 py-1 font-mono text-[11px] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 ${
                 isActive
-                  ? "bg-blue-500/15 text-cyan-300 ring-1 ring-blue-400/35"
-                  : "text-slate-500 hover:bg-white/[0.04] hover:text-slate-300"
+                  ? "bg-white/[0.1] text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12)]"
+                  : "text-slate-500 hover:bg-white/[0.04] hover:text-slate-200"
               }`}
             >
               $ {item.key}
@@ -87,12 +88,12 @@ export function DeveloperTerminal() {
         })}
       </div>
 
-      <div className="min-h-[152px] p-4 font-mono text-xs leading-6 sm:p-5">
-        <div className="flex items-center gap-2 text-slate-200">
+      <div className="min-h-[168px] p-5 font-mono text-xs leading-6 sm:p-6">
+        <div className="flex items-center gap-2 text-slate-100">
           <span className="text-cyan-400">$</span>
           <span>{current.cmd}</span>
           <span
-            className="inline-block h-3.5 w-1.5 animate-pulse bg-violet-400/80"
+            className="inline-block h-3.5 w-1.5 animate-pulse bg-blue-400/90"
             aria-hidden="true"
           />
         </div>
@@ -104,10 +105,10 @@ export function DeveloperTerminal() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.2, ease: "easeOut" }}
-            className="mt-3 space-y-1 text-slate-400"
+            className="mt-3.5 space-y-1.5 text-slate-300/85"
           >
             {current.output.map((line, i) => (
-              <p key={i} className="break-all">
+              <p key={i} className="break-words">
                 {line}
               </p>
             ))}

@@ -1,36 +1,42 @@
 import type { ExperienceItem } from "@/types";
 
-// Latest experience appears first.
+// Latest experience appears first (exact details from Sachin Raj's resume).
 export const experience: ExperienceItem[] = [
   {
     id: "hoc",
-    role: "Frontend Developer",
-    company: "House of Creasip (HOC)",
-    period: "Oct 2026 - Present",
+    role: "Fullstack Developer",
+    company: "House of Creasip",
+    period: "Oct 2026 – Present",
     isCurrent: true,
     project: "HOC Sales CRM",
     highlights: [
-      "Sales CRM ka Leads module build kiya: lead stage tracking, idle lead alerts, aur lead journey ka visual path with hover card.",
-      "Brand & budget flow banaya (Brand/Agency budget, validations) aur multi-campaign PI form with tabs aur Final Sum calculation.",
-      "Lead assignment aur brand-move workflow implement kiya: Assignment History, Not Picked / Lost / Move tabs, Activity log ke saath.",
-      "Team analysis dashboard banaya: calls picked/not picked, POC aur Team views, stage-wise lead breakdown.",
-      "Role-based To-do system aur Leaves analysis (calendar view) par kaam kiya.",
+      "Built the Leads module with stage tracking, time spent in each stage, idle lead alerts and a visual lead journey path with hover cards.",
+      "Developed the brand and budget flow (Brand / Agency budget with validations) and a multi-campaign Proforma Invoice form with campaign tabs and Final Sum calculation.",
+      "Implemented lead assignment and brand-move workflows with Assignment History, Move / Lost / Not Picked tabs and a complete Activity log.",
+      "Created a team analysis dashboard (calls picked / not picked, Team and POC views, stage-wise breakdown) and a server-driven, role-based To-do system with configurable rules.",
     ],
-    stack: ["React", "Redux Toolkit", "JavaScript", "REST APIs"],
+    stack: ["MongoDB", "Express.js", "React.js", "Node.js", "Redux Toolkit"],
   },
   {
     id: "rentellor",
-    role: "Frontend Intern",
+    role: "Fullstack Developer",
     company: "Ziehorealtech Private Limited (Rentellor)",
     location: "Delhi NCR",
-    period: "Jun 2026 - Oct 2026",
-    project: "Rentellor (Real estate SaaS, Delhi NCR)",
+    period: "Jun 2026 – Oct 2026",
+    project: "Rentellor, real estate for Delhi NCR",
     highlights: [
-      "Rentellor platform ka frontend build kiya React aur Redux Toolkit se.",
-      "Multi-step Rental Agreement flow banaya (Property, Owner, Tenant, Terms, Review, Payment).",
-      "Large API testing console ko React + Vite + RTK Query project mein convert kiya.",
-      "Hyperlocal living cost calculator banaya (geocoding + distance logic) with AI chatbot widget.",
+      "Worked on Rentellor, a real estate platform, as part of a team using the MERN stack with Redux Toolkit and RTK Query for state and API management.",
+      "Built a multi-step Rental Agreement flow (Property, Owner, Tenant, Terms, Review, Payment) integrated with REST APIs for both the user portal and the admin console.",
+      "Converted a large vanilla JavaScript API testing console into a structured React + Vite + RTK Query project with Redux slices for auth, API logs and console state.",
+      "Built a hyperlocal living cost calculator with geocoding and distance logic, plus an AI chatbot widget served through a Cloudflare Workers proxy.",
     ],
-    stack: ["React", "Redux Toolkit", "RTK Query", "Vite"],
+    stack: [
+      "MongoDB",
+      "Express.js",
+      "React.js",
+      "Node.js",
+      "Redux Toolkit",
+      "RTK Query",
+    ],
   },
 ];

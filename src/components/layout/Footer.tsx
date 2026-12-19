@@ -8,7 +8,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/[0.06] bg-[#06070a]">
+    <footer className="border-t border-white/[0.06] bg-[#05060a] print:hidden">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 py-10 sm:flex-row sm:px-8">
         <div className="flex flex-col items-center gap-1 sm:items-start">
           <Link
@@ -18,7 +18,7 @@ export function Footer() {
             {profile.brand}
           </Link>
           <p className="text-xs text-slate-500">
-            © {year} {profile.name} · Frontend Developer (React)
+            © {year} {profile.name} · Fullstack Developer (MERN Stack)
           </p>
         </div>
 

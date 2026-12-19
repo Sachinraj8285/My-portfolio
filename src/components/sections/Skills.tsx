@@ -1,72 +1,69 @@
+import { Code2, Database, Layers, Wrench } from "lucide-react";
 import { skillGroups } from "@/data/skills";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/animations/Reveal";
 import { TiltCard } from "@/components/animations/TiltCard";
 
-const accentColors = [
-  "rgba(59, 130, 246, 0.16)",
-  "rgba(139, 92, 246, 0.16)",
-  "rgba(34, 211, 238, 0.14)",
-];
-
-const accentBars = [
-  "from-blue-500 to-cyan-400",
-  "from-violet-500 to-blue-400",
-  "from-cyan-400 to-violet-500",
+const groupIcons = [Code2, Layers, Database, Wrench];
+const spotlights = [
+  "rgba(59, 130, 246, 0.14)",
+  "rgba(139, 92, 246, 0.14)",
+  "rgba(34, 211, 238, 0.12)",
+  "rgba(99, 102, 241, 0.14)",
 ];
 
 export function Skills() {
   return (
     <section
       id="skills"
-      className="scroll-mt-20 border-b border-white/[0.06] py-20 sm:py-28"
+      className="scroll-mt-24 border-b border-white/[0.06] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
             index="02"
-            label="Skills"
-            title="Technologies & tools."
-            description="Core frontend, state management, and daily development workflow."
+            label="Technical Skills"
+            title="Fullstack toolkit built for production."
+            description="Languages, MERN stack frameworks, state layers, edge tooling, and core engineering principles."
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {skillGroups.map((group, idx) => (
-            <Reveal key={group.category} delay={idx * 0.06} className="h-full">
-              <TiltCard
-                maxTilt={5.5}
-                spotlightColor={accentColors[idx % accentColors.length]}
-              >
-                <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d0f17] p-6 transition-colors hover:border-blue-400/35">
-                  <div
-                    className={`mb-5 h-0.5 w-10 rounded-full bg-gradient-to-r ${
-                      accentBars[idx % accentBars.length]
-                    } transition-all duration-300 group-hover:w-16`}
-                    aria-hidden="true"
-                  />
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {skillGroups.map((group, idx) => {
+            const Icon = groupIcons[idx % groupIcons.length];
+            return (
+              <Reveal key={group.category} delay={idx * 0.05} className="h-full">
+                <TiltCard
+                  maxTilt={4.5}
+                  spotlightColor={spotlights[idx % spotlights.length]}
+                >
+                  <div className="glass-panel glass-panel-hover group flex h-full flex-col rounded-2xl p-6">
+                    <div className="mb-5 flex items-center justify-between">
+                      <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.1] bg-white/[0.04] text-cyan-300 transition-colors group-hover:border-blue-400/35 group-hover:bg-blue-500/[0.1]">
+                        <Icon className="h-4.5 w-4.5" aria-hidden="true" />
+                      </div>
+                      <span className="font-mono text-[10px] text-slate-600">
+                        0{idx + 1}
+                      </span>
+                    </div>
 
-                  <div className="mb-1 flex items-center justify-between">
-                    <h3 className="text-base font-semibold text-slate-100">
+                    <h3 className="font-display text-base font-semibold tracking-[-0.015em] text-slate-50">
                       {group.category}
                     </h3>
-                    <span className="font-mono text-[10px] text-slate-500">
-                      0{idx + 1}
-                    </span>
+                    <p className="mt-1.5 mb-5 text-xs leading-relaxed text-slate-400">
+                      {group.description}
+                    </p>
+                    <div className="mt-auto flex flex-wrap gap-1.5">
+                      {group.items.map((skill) => (
+                        <Badge key={skill}>{skill}</Badge>
+                      ))}
+                    </div>
                   </div>
-                  <p className="mb-5 text-xs leading-relaxed text-slate-400">
-                    {group.description}
-                  </p>
-                  <div className="mt-auto flex flex-wrap gap-2">
-                    {group.items.map((skill) => (
-                      <Badge key={skill}>{skill}</Badge>
-                    ))}
-                  </div>
-                </div>
-              </TiltCard>
-            </Reveal>
-          ))}
+                </TiltCard>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

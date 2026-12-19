@@ -7,9 +7,9 @@ type ButtonSize = "sm" | "md" | "lg";
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    "bg-gradient-to-r from-blue-500 via-violet-500 to-cyan-500 text-white border border-white/15 shadow-[0_0_24px_-6px_rgba(99,102,241,0.55)] hover:shadow-[0_0_32px_-4px_rgba(56,189,248,0.6)] hover:brightness-110",
+    "bg-slate-50 text-slate-950 border border-white hover:bg-white shadow-[0_0_0_1px_rgba(255,255,255,0.2),0_12px_32px_-10px_rgba(96,165,250,0.45)] hover:shadow-[0_0_0_1px_rgba(255,255,255,0.35),0_14px_38px_-8px_rgba(139,92,246,0.55)]",
   secondary:
-    "bg-white/[0.04] text-slate-100 hover:bg-white/[0.08] border border-white/[0.12] hover:border-blue-400/40",
+    "bg-white/[0.04] text-slate-100 hover:bg-white/[0.08] border border-white/[0.12] hover:border-white/[0.24] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)] backdrop-blur-md",
   ghost:
     "bg-transparent text-slate-300 hover:text-white hover:bg-white/[0.05] border border-transparent",
 };
@@ -17,11 +17,11 @@ const variantStyles: Record<ButtonVariant, string> = {
 const sizeStyles: Record<ButtonSize, string> = {
   sm: "h-9 px-3.5 text-xs",
   md: "h-10 px-4.5 text-sm",
-  lg: "h-11 px-5.5 text-sm",
+  lg: "h-11.5 px-6 text-sm",
 };
 
 const baseStyles =
-  "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#06070a] disabled:opacity-50 disabled:pointer-events-none cursor-pointer whitespace-nowrap";
+  "inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[-0.01em] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#05060a] disabled:opacity-50 disabled:pointer-events-none cursor-pointer whitespace-nowrap";
 
 interface ButtonProps extends ComponentPropsWithoutRef<"button"> {
   variant?: ButtonVariant;

@@ -26,7 +26,7 @@ export default function ProjectsPage() {
           index="05"
           label="Archive"
           title="All projects & details."
-          description="Company SaaS/CRM work and personal projects. Replace placeholders in src/data/projects.ts anytime."
+          description="Production MERN stack, SaaS, CRM, and developer tooling work."
           className="mb-12"
         />
 

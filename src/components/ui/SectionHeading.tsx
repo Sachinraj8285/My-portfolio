@@ -17,21 +17,20 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div className={cn("max-w-2xl", className)}>
-      <div className="mb-4 flex items-center gap-3">
-        <span className="font-mono text-xs text-cyan-400">{index}</span>
-        <span
-          className="h-px w-8 bg-gradient-to-r from-blue-500/70 to-violet-500/30"
-          aria-hidden="true"
-        />
-        <span className="font-mono text-xs uppercase tracking-[0.18em] text-slate-400">
+      <div className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.025] px-3 py-1 backdrop-blur-sm">
+        <span className="font-mono text-[11px] font-medium text-cyan-400">
+          {index}
+        </span>
+        <span className="h-3 w-px bg-white/15" aria-hidden="true" />
+        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-300">
           {label}
         </span>
       </div>
-      <h2 className="text-balance text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl md:text-4xl">
+      <h2 className="font-display text-balance text-3xl font-semibold leading-[1.12] tracking-[-0.03em] text-slate-50 sm:text-4xl md:text-[2.65rem]">
         {title}
       </h2>
       {description ? (
-        <p className="mt-3 text-pretty text-sm leading-relaxed text-slate-400 sm:text-base">
+        <p className="mt-3.5 text-pretty text-sm leading-relaxed text-slate-400 sm:text-[15px]">
           {description}
         </p>
       ) : null}
