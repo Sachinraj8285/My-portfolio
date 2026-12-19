@@ -19,10 +19,19 @@ export function Experience() {
           />
         </Reveal>
 
-        <div className="mt-12 space-y-6">
+        <div className="relative mt-12 space-y-6 before:absolute before:top-2 before:bottom-2 before:left-[7px] before:hidden before:w-px before:bg-white/[0.08] md:pl-8 md:before:block">
           {experience.map((item, idx) => (
             <Reveal key={item.id} delay={idx * 0.06}>
-              <article className="group grid gap-4 rounded-xl border border-white/[0.08] bg-[#111113] p-5 transition-colors hover:border-white/[0.15] sm:p-6 md:grid-cols-12 md:gap-8">
+              <article className="group relative grid gap-4 rounded-xl border border-white/[0.08] bg-[#111113] p-5 transition-all duration-300 hover:border-white/[0.16] hover:bg-[#131316] sm:p-6 md:grid-cols-12 md:gap-8">
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-7 -left-[31px] hidden h-3 w-3 rounded-full border-2 border-[#09090b] md:block ${
+                    idx === 0
+                      ? "bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.65)]"
+                      : "bg-zinc-600 transition-colors group-hover:bg-zinc-400"
+                  }`}
+                />
+
                 <div className="md:col-span-3">
                   <p className="font-mono text-xs text-zinc-400">{item.period}</p>
                   <p className="mt-1 text-xs text-zinc-500">{item.location}</p>

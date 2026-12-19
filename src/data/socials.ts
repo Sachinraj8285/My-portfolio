@@ -3,8 +3,8 @@ import type { SocialLink } from "@/types";
 export const socials: SocialLink[] = [
   {
     name: "GitHub",
-    href: "https://github.com/yourusername",
-    handle: "@yourusername",
+    href: "https://github.com/Sachinraj8285",
+    handle: "@Sachinraj8285",
     icon: "github",
   },
   {

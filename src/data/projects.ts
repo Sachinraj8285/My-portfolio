@@ -14,7 +14,7 @@ export const projects: Project[] = [
     featured: true,
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Redis", "Tailwind CSS"],
     liveUrl: "https://example.com/pulseboard",
-    repoUrl: "https://github.com/yourusername/pulseboard",
+    repoUrl: "https://github.com/Sachinraj8285/pulseboard",
     previewVariant: "dashboard",
     metrics: [
       { label: "Ingest Latency", value: "42ms" },
@@ -50,7 +50,7 @@ export const projects: Project[] = [
     featured: true,
     stack: ["Node.js", "TypeScript", "PostgreSQL", "Redis", "BullMQ", "Docker"],
     liveUrl: "https://example.com/relay",
-    repoUrl: "https://github.com/yourusername/relay-queue",
+    repoUrl: "https://github.com/Sachinraj8285/relay-queue",
     previewVariant: "api",
     metrics: [
       { label: "Delivery Rate", value: "99.94%" },
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     featured: true,
     stack: ["Next.js", "React", "WebSockets", "PostgreSQL", "Drizzle ORM", "Tailwind CSS"],
     liveUrl: "https://example.com/syncnote",
-    repoUrl: "https://github.com/yourusername/syncnote",
+    repoUrl: "https://github.com/Sachinraj8285/syncnote",
     previewVariant: "realtime",
     metrics: [
       { label: "Sync Latency", value: "28ms" },
@@ -120,7 +120,7 @@ export const projects: Project[] = [
     timeline: "3 weeks",
     featured: true,
     stack: ["TypeScript", "Node.js", "Zod", "Vitest", "npm"],
-    repoUrl: "https://github.com/yourusername/envguard-cli",
+    repoUrl: "https://github.com/Sachinraj8285/envguard-cli",
     previewVariant: "terminal",
     metrics: [
       { label: "Startup Time", value: "18ms" },
