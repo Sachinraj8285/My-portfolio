@@ -9,7 +9,7 @@ export function Projects() {
   return (
     <section
       id="projects"
-      className="scroll-mt-24 border-b border-white/[0.06] py-20 sm:py-28"
+      className="bg-subtle-dots scroll-mt-20 border-b-2 border-white/10 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
@@ -17,16 +17,16 @@ export function Projects() {
             <SectionHeading
               index="05"
               label="Featured Projects"
-              title="Selected platforms & production work."
+              title="Real systems I built & shipped."
               description="Interactive previews of key MERN stack, SaaS, CRM, and developer tooling projects from my resume."
             />
             <Link
               href="/projects"
-              className="group inline-flex shrink-0 items-center gap-1.5 font-mono text-xs text-slate-400 transition-colors hover:text-cyan-300"
+              className="group inline-flex shrink-0 items-center gap-1.5 font-display text-sm font-bold uppercase tracking-wide text-[#d5f66f] transition-colors hover:text-white"
             >
               <span>All projects</span>
               <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 aria-hidden="true"
               />
             </Link>

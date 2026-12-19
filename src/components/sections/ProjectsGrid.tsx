@@ -20,7 +20,7 @@ export function ProjectsGrid({ items }: { items: Project[] }) {
   return (
     <div>
       <div
-        className="mb-8 inline-flex flex-wrap items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.025] p-1 backdrop-blur-md"
+        className="mb-8 inline-flex flex-wrap items-center gap-1.5 rounded-full border-2 border-white/20 bg-[#17171b] p-1"
         role="tablist"
         aria-label="Filter projects by category"
       >
@@ -33,18 +33,18 @@ export function ProjectsGrid({ items }: { items: Project[] }) {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActive(category)}
-              className="relative cursor-pointer rounded-full px-4 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+              className="relative cursor-pointer rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d5f66f]"
             >
               {isActive ? (
                 <motion.span
                   layoutId="project-filter-pill"
                   transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-full bg-white/[0.1] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14)]"
+                  className="absolute inset-0 rounded-full bg-[#d5f66f]"
                 />
               ) : null}
               <span
                 className={`relative z-10 ${
-                  isActive ? "text-white" : "text-slate-400 hover:text-slate-200"
+                  isActive ? "text-[#121214]" : "text-zinc-300 hover:text-white"
                 }`}
               >
                 {category}
@@ -54,7 +54,7 @@ export function ProjectsGrid({ items }: { items: Project[] }) {
         })}
       </div>
 
-      <motion.div layout className="grid gap-6 md:grid-cols-2">
+      <motion.div layout className="grid gap-7 md:grid-cols-2">
         {filtered.map((project) => (
           <motion.div
             key={project.slug}

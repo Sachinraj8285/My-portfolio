@@ -10,7 +10,7 @@ import "./globals.css";
 export const metadata: Metadata = siteMetadata;
 
 export const viewport: Viewport = {
-  themeColor: "#05060a",
+  themeColor: "#121214",
   colorScheme: "dark",
 };
 
@@ -24,11 +24,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#05060a] text-[#f8fafc] antialiased">
-        <div
-          aria-hidden="true"
-          className="noise-overlay pointer-events-none fixed inset-0 z-[100] opacity-[0.028]"
-        />
+      <body className="min-h-screen bg-[#121214] text-white antialiased">
         <MotionProvider>
           <ScrollProgress />
           <div className="relative flex min-h-screen flex-col">

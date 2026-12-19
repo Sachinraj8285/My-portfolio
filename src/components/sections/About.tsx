@@ -1,20 +1,26 @@
 import { profile } from "@/data/profile";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/animations/Reveal";
-import { TiltCard } from "@/components/animations/TiltCard";
 import { DeveloperTerminal } from "@/components/ui/DeveloperTerminal";
+
+const hoverStyles = [
+  "pop-card-lime",
+  "pop-card-hover",
+  "pop-card-pink",
+  "pop-card-lime",
+];
 
 export function About() {
   return (
     <section
       id="about"
-      className="scroll-mt-24 border-b border-white/[0.06] py-20 sm:py-28"
+      className="bg-subtle-dots scroll-mt-20 border-b-2 border-white/10 py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
             index="01"
-            label="About"
+            label="About Me"
             title={profile.aboutHeading}
           />
         </Reveal>
@@ -25,39 +31,33 @@ export function About() {
               {profile.aboutParagraphs.map((paragraph, idx) => (
                 <p
                   key={idx}
-                  className="text-sm leading-7 text-slate-300/90 sm:text-[15px]"
+                  className="text-sm leading-7 text-[#c6c6ce] sm:text-[15px]"
                 >
                   {paragraph}
                 </p>
               ))}
             </div>
 
-            <div className="grid grid-cols-2 gap-3.5">
-              {profile.highlights.map((item) => (
-                <TiltCard
+            <div className="grid grid-cols-2 gap-4">
+              {profile.highlights.map((item, idx) => (
+                <div
                   key={item.label}
-                  maxTilt={4.5}
-                  spotlightColor="rgba(139, 92, 246, 0.14)"
+                  className={`pop-card ${hoverStyles[idx % hoverStyles.length]} rounded-2xl p-4 sm:p-5`}
                 >
-                  <div className="glass-panel glass-panel-hover h-full rounded-2xl p-4 sm:p-5">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
-                      {item.label}
-                    </p>
-                    <p className="font-display mt-2 text-lg font-semibold tracking-[-0.02em] text-slate-50 sm:text-xl">
-                      {item.value}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-400">{item.detail}</p>
-                  </div>
-                </TiltCard>
+                  <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#d5f66f]">
+                    {item.label}
+                  </p>
+                  <p className="font-display mt-2 text-lg font-bold tracking-[-0.02em] text-white sm:text-xl">
+                    {item.value}
+                  </p>
+                  <p className="mt-1 text-xs text-[#9e9ea8]">{item.detail}</p>
+                </div>
               ))}
             </div>
           </Reveal>
 
           <Reveal delay={0.12} className="lg:col-span-6">
-            <div className="lg:sticky lg:top-28">
-              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-slate-500">
-                Developer Shell
-              </p>
+            <div className="lg:sticky lg:top-24">
               <DeveloperTerminal />
             </div>
           </Reveal>

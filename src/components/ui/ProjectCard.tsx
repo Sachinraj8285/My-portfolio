@@ -12,11 +12,11 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <TiltCard maxTilt={4.5} spotlightColor="rgba(96, 165, 250, 0.14)">
-      <article className="glass-panel glass-panel-hover group relative flex h-full flex-col overflow-hidden rounded-2xl">
+    <TiltCard maxTilt={4} spotlightColor="rgba(213, 246, 111, 0.08)">
+      <article className="pop-card pop-card-hover group relative flex h-full flex-col overflow-hidden rounded-2xl">
         <Link
           href={`/projects/${project.slug}`}
-          className="relative block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+          className="relative block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d5f66f]"
         >
           <ProjectPreview
             title={project.title}
@@ -28,24 +28,26 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
         <div className="relative z-20 flex flex-1 flex-col p-6">
           <div className="mb-2.5 flex items-center justify-between gap-2 font-mono text-[11px]">
-            <span className="text-cyan-400">{project.category}</span>
-            <span className="text-slate-500">{project.year}</span>
+            <span className="font-bold uppercase text-[#d5f66f]">
+              {project.category}
+            </span>
+            <span className="text-zinc-400">{project.year}</span>
           </div>
 
           <Link
             href={`/projects/${project.slug}`}
-            className="group/title block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+            className="group/title block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d5f66f]"
           >
-            <h3 className="font-display flex items-center gap-1.5 text-xl font-semibold tracking-[-0.02em] text-slate-50 transition-colors group-hover/title:text-white">
+            <h3 className="font-display flex items-center gap-1.5 text-xl font-bold tracking-[-0.02em] text-white transition-colors group-hover/title:text-[#d5f66f]">
               <span>{project.title}</span>
               <ArrowUpRight
-                className="h-4 w-4 text-slate-500 transition-transform duration-200 group-hover/title:-translate-y-0.5 group-hover/title:translate-x-0.5 group-hover/title:text-cyan-400"
+                className="h-4 w-4 text-zinc-400 transition-transform duration-200 group-hover/title:-translate-y-0.5 group-hover/title:translate-x-0.5 group-hover/title:text-[#d5f66f]"
                 aria-hidden="true"
               />
             </h3>
           </Link>
 
-          <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+          <p className="mt-2.5 text-sm leading-relaxed text-[#b4b4bc]">
             {project.tagline}
           </p>
 
@@ -54,22 +56,22 @@ export function ProjectCard({ project }: ProjectCardProps) {
               <Badge key={item}>{item}</Badge>
             ))}
             {project.stack.length > 4 ? (
-              <Badge className="text-slate-500">+{project.stack.length - 4}</Badge>
+              <Badge className="text-zinc-400">+{project.stack.length - 4}</Badge>
             ) : null}
           </div>
 
-          <div className="mt-auto flex items-center justify-between border-t border-white/[0.07] pt-4 text-xs">
+          <div className="mt-auto flex items-center justify-between border-t border-white/15 pt-4 text-xs">
             <Link
               href={`/projects/${project.slug}`}
-              className="font-medium text-slate-200 transition-colors hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
+              className="font-bold text-white transition-colors hover:text-[#d5f66f]"
             >
-              Case details →
+              Case details ↗
             </Link>
 
-            <div className="flex items-center gap-3.5 text-slate-400">
+            <div className="flex items-center gap-3 text-zinc-300">
               {project.isPrivate ? (
-                <span className="inline-flex items-center gap-1 rounded-full border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10px] text-slate-400">
-                  <Lock className="h-2.5 w-2.5" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 rounded-full border border-white/20 px-2.5 py-0.5 font-mono text-[10px] text-zinc-300">
+                  <Lock className="h-2.5 w-2.5 text-[#f78bc8]" aria-hidden="true" />
                   Private
                 </span>
               ) : null}
@@ -79,7 +81,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                   href={project.repoUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-white"
+                  className="inline-flex items-center gap-1 font-medium transition-colors hover:text-[#d5f66f]"
                   aria-label={`${project.title} GitHub repository (opens in a new tab)`}
                 >
                   <GithubIcon className="h-3.5 w-3.5" />
@@ -92,7 +94,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-cyan-300"
+                  className="inline-flex items-center gap-1 font-medium transition-colors hover:text-[#d5f66f]"
                   aria-label={`${project.title} live demo (opens in a new tab)`}
                 >
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
