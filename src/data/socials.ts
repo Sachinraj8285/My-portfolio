@@ -15,7 +15,7 @@ export const socials: SocialLink[] = [
   },
   {
     name: "Email",
-    href: "mailto:sachin.zieho24@gmail.com",
+    href: "https://mail.google.com/mail/?view=cm&fs=1&to=sachin.zieho24@gmail.com",
     handle: "sachin.zieho24@gmail.com",
     icon: "mail",
   },

@@ -98,9 +98,12 @@ export function Contact() {
                     <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500">
                       Direct Email
                     </p>
-                    <p className="truncate text-sm font-medium text-slate-100">
+                    <a
+                      href={`mailto:${profile.email}`}
+                      className="block truncate text-sm font-medium text-slate-100 transition-colors hover:text-cyan-300"
+                    >
                       {profile.email}
-                    </p>
+                    </a>
                   </div>
                   <Button
                     variant="secondary"
