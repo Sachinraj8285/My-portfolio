@@ -72,24 +72,29 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="scroll-mt-20 py-20 sm:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section id="contact" className="relative scroll-mt-20 overflow-hidden py-20 sm:py-28">
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-80 bg-[radial-gradient(ellipse_55%_60%_at_50%_100%,rgba(59,130,246,0.14),rgba(139,92,246,0.1)_45%,transparent_75%)]"
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
             <SectionHeading
-              index="05"
+              index="06"
               label="Contact"
-              title="Let's build something solid together."
-              description="Open to full-time full-stack roles, interesting product work, and technical collaborations."
+              title="Let's work together."
+              description="Open to frontend developer opportunities, collaborations, and SaaS/CRM projects."
             />
 
             <div className="mt-8 space-y-4">
-              <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-[#111113] p-3.5 pl-4">
+              <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#0d0f17] p-3.5 pl-4 transition-colors hover:border-blue-400/35">
                 <div className="min-w-0">
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
                     Direct Email
                   </p>
-                  <p className="truncate text-sm font-medium text-zinc-100">
+                  <p className="truncate text-sm font-medium text-slate-100">
                     {profile.email}
                   </p>
                 </div>
@@ -101,24 +106,24 @@ export function Contact() {
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-emerald-400" />
+                      <Check className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
                       <span>Copied</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5" />
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Copy</span>
                     </>
                   )}
                 </Button>
               </div>
 
-              <div className="rounded-xl border border-white/[0.08] bg-[#111113] p-4">
-                <p className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
-                  Timezone & Response
+              <div className="rounded-2xl border border-white/[0.08] bg-[#0d0f17] p-4">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-slate-500">
+                  Location & Timezone
                 </p>
-                <p className="mt-1 text-sm text-zinc-300">
-                  {profile.timezone} · Usually replies within 24 hours.
+                <p className="mt-1 text-sm text-slate-300">
+                  {profile.location} · {profile.timezone}
                 </p>
               </div>
 
@@ -127,9 +132,10 @@ export function Contact() {
                   <a
                     key={social.name}
                     href={social.href}
-                    target={social.icon === "mail" ? undefined : "_blank"}
-                    rel={social.icon === "mail" ? undefined : "noreferrer"}
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#111113] px-3 py-2 text-xs text-zinc-300 transition-colors hover:border-white/[0.16] hover:text-white"
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${social.name} (opens in a new tab)`}
+                    className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#0d0f17] px-3.5 py-2 text-xs text-slate-300 transition-colors hover:border-blue-400/40 hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70"
                   >
                     <SocialIcon icon={social.icon} className="h-3.5 w-3.5" />
                     <span>{social.name}</span>
@@ -142,14 +148,14 @@ export function Contact() {
           <Reveal delay={0.08} className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="rounded-xl border border-white/[0.08] bg-[#111113] p-6 sm:p-8"
+              className="rounded-2xl border border-white/[0.08] bg-[#0d0f17]/95 p-6 shadow-[0_0_50px_-25px_rgba(139,92,246,0.45)] sm:p-8"
               noValidate
             >
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-zinc-400"
+                    className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-slate-400"
                   >
                     Name
                   </label>
@@ -160,15 +166,15 @@ export function Contact() {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Alex Rivera"
-                    className="h-11 w-full rounded-lg border border-white/[0.08] bg-[#09090b] px-3.5 text-sm text-zinc-100 placeholder:text-zinc-600 transition-colors focus:border-emerald-400/60 focus:outline-none focus:ring-2 focus:ring-emerald-400/20"
+                    placeholder="Your name"
+                    className="h-11 w-full rounded-lg border border-white/[0.08] bg-[#06070a] px-3.5 text-sm text-slate-100 placeholder:text-slate-600 transition-colors focus:border-blue-400/70 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-zinc-400"
+                    className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-slate-400"
                   >
                     Email
                   </label>
@@ -179,8 +185,8 @@ export function Contact() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="alex@company.com"
-                    className="h-11 w-full rounded-lg border border-white/[0.08] bg-[#09090b] px-3.5 text-sm text-zinc-100 placeholder:text-zinc-600 transition-colors focus:border-emerald-400/60 focus:outline-none focus:ring-2 focus:ring-emerald-400/20"
+                    placeholder="you@company.com"
+                    className="h-11 w-full rounded-lg border border-white/[0.08] bg-[#06070a] px-3.5 text-sm text-slate-100 placeholder:text-slate-600 transition-colors focus:border-blue-400/70 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                   />
                 </div>
               </div>
@@ -188,7 +194,7 @@ export function Contact() {
               <div className="mt-5">
                 <label
                   htmlFor="contact-message"
-                  className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-zinc-400"
+                  className="mb-2 block font-mono text-[11px] uppercase tracking-wider text-slate-400"
                 >
                   Message
                 </label>
@@ -199,8 +205,8 @@ export function Contact() {
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell me a bit about the role or project you have in mind..."
-                  className="w-full resize-none rounded-lg border border-white/[0.08] bg-[#09090b] px-3.5 py-3 text-sm text-zinc-100 placeholder:text-zinc-600 transition-colors focus:border-emerald-400/60 focus:outline-none focus:ring-2 focus:ring-emerald-400/20"
+                  placeholder="Tell me about the role or project..."
+                  className="w-full resize-none rounded-lg border border-white/[0.08] bg-[#06070a] px-3.5 py-3 text-sm text-slate-100 placeholder:text-slate-600 transition-colors focus:border-blue-400/70 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
 
@@ -216,22 +222,22 @@ export function Contact() {
               {submitState.status === "success" ? (
                 <p
                   role="status"
-                  className="mt-4 rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-300"
+                  className="mt-4 rounded-lg border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-2.5 text-xs text-cyan-200"
                 >
                   {submitState.message}
                 </p>
               ) : null}
 
-              <div className="mt-6 flex items-center justify-between gap-4">
-                <p className="text-xs text-zinc-500">
-                  Validated via API route · Spam-free
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                <p className="text-xs text-slate-500">
+                  Validated via API route
                 </p>
                 <Button
                   type="submit"
                   size="lg"
                   disabled={submitState.status === "submitting"}
                 >
-                  <Send className="h-4 w-4" />
+                  <Send className="h-4 w-4" aria-hidden="true" />
                   <span>
                     {submitState.status === "submitting"
                       ? "Sending..."

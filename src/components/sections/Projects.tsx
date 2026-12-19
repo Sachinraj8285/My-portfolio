@@ -15,17 +15,17 @@ export function Projects() {
         <Reveal>
           <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading
-              index="01"
-              label="Selected Work"
-              title="Projects built for real-world reliability."
-              description="End-to-end systems covering API design, database modeling, background processing, and crisp minimal UI."
+              index="05"
+              label="Projects"
+              title="Featured projects."
+              description="Company SaaS/CRM work and space for personal builds. Screenshots/demo placeholders can be added anytime."
             />
             <Link
               href="/projects"
-              className="group inline-flex shrink-0 items-center gap-1.5 font-mono text-xs text-zinc-400 transition-colors hover:text-zinc-100"
+              className="group inline-flex shrink-0 items-center gap-1.5 font-mono text-xs text-slate-400 transition-colors hover:text-cyan-300"
             >
               <span>All projects</span>
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           </div>
         </Reveal>

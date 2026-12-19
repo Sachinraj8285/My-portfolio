@@ -1,6 +1,4 @@
-export type ProjectCategory = "Full-Stack" | "Backend" | "Open Source";
-
-export type ProjectPreviewVariant = "dashboard" | "terminal" | "api" | "realtime";
+export type ProjectCategory = "SaaS / CRM" | "Web App" | "Personal";
 
 export interface Project {
   slug: string;
@@ -12,14 +10,16 @@ export interface Project {
   role: string;
   timeline: string;
   featured: boolean;
+  isPrivate?: boolean;
+  isPlaceholder?: boolean;
+  image?: string;
+  imageAlt?: string;
   stack: string[];
   liveUrl?: string;
   repoUrl?: string;
-  previewVariant: ProjectPreviewVariant;
-  metrics: { label: string; value: string }[];
+  highlights: string[];
   challenge: string;
   solution: string;
-  architecture: string[];
   outcomes: string[];
 }
 
@@ -28,12 +28,23 @@ export interface ExperienceItem {
   role: string;
   company: string;
   companyUrl?: string;
-  location: string;
+  location?: string;
   period: string;
-  type: "Work" | "Education";
-  summary: string;
+  isCurrent?: boolean;
+  project?: string;
+  summary?: string;
   highlights: string[];
   stack: string[];
+}
+
+export interface EducationItem {
+  id: string;
+  degree: string;
+  institution: string;
+  institutionUrl?: string;
+  location?: string;
+  period: string;
+  status?: string;
 }
 
 export interface SkillGroup {
@@ -46,5 +57,5 @@ export interface SocialLink {
   name: string;
   href: string;
   handle: string;
-  icon: "github" | "linkedin" | "twitter" | "mail";
+  icon: "github" | "linkedin" | "mail";
 }

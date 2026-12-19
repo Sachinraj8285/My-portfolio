@@ -4,42 +4,61 @@ import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/animations/Reveal";
 import { TiltCard } from "@/components/animations/TiltCard";
 
+const accentColors = [
+  "rgba(59, 130, 246, 0.16)",
+  "rgba(139, 92, 246, 0.16)",
+  "rgba(34, 211, 238, 0.14)",
+];
+
+const accentBars = [
+  "from-blue-500 to-cyan-400",
+  "from-violet-500 to-blue-400",
+  "from-cyan-400 to-violet-500",
+];
+
 export function Skills() {
   return (
     <section
-      id="stack"
+      id="skills"
       className="scroll-mt-20 border-b border-white/[0.06] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
-            index="03"
-            label="Tech Stack"
-            title="Tools I reach for in production."
-            description="A pragmatic, strongly typed stack across frontend, backend APIs, data storage, and deployment."
+            index="02"
+            label="Skills"
+            title="Technologies & tools."
+            description="Core frontend, state management, and daily development workflow."
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
           {skillGroups.map((group, idx) => (
-            <Reveal key={group.category} delay={idx * 0.05} className="h-full">
+            <Reveal key={group.category} delay={idx * 0.06} className="h-full">
               <TiltCard
                 maxTilt={5.5}
-                spotlightColor="rgba(16, 185, 129, 0.09)"
+                spotlightColor={accentColors[idx % accentColors.length]}
               >
-                <div className="flex h-full flex-col rounded-xl border border-white/[0.08] bg-[#111113] p-5 transition-colors hover:border-white/[0.16]">
+                <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0d0f17] p-6 transition-colors hover:border-blue-400/35">
+                  <div
+                    className={`mb-5 h-0.5 w-10 rounded-full bg-gradient-to-r ${
+                      accentBars[idx % accentBars.length]
+                    } transition-all duration-300 group-hover:w-16`}
+                    aria-hidden="true"
+                  />
+
                   <div className="mb-1 flex items-center justify-between">
-                    <h3 className="text-sm font-semibold text-zinc-100">
+                    <h3 className="text-base font-semibold text-slate-100">
                       {group.category}
                     </h3>
-                    <span className="font-mono text-[10px] text-zinc-600">
+                    <span className="font-mono text-[10px] text-slate-500">
                       0{idx + 1}
                     </span>
                   </div>
-                  <p className="mb-5 text-xs leading-relaxed text-zinc-500">
+                  <p className="mb-5 text-xs leading-relaxed text-slate-400">
                     {group.description}
                   </p>
-                  <div className="mt-auto flex flex-wrap gap-1.5">
+                  <div className="mt-auto flex flex-wrap gap-2">
                     {group.items.map((skill) => (
                       <Badge key={skill}>{skill}</Badge>
                     ))}

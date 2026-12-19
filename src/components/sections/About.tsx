@@ -13,7 +13,7 @@ export function About() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <SectionHeading
-            index="02"
+            index="01"
             label="About"
             title={profile.aboutHeading}
           />
@@ -25,7 +25,7 @@ export function About() {
               {profile.aboutParagraphs.map((paragraph, idx) => (
                 <p
                   key={idx}
-                  className="max-w-2xl text-sm leading-7 text-zinc-400 sm:text-base"
+                  className="max-w-2xl text-sm leading-7 text-slate-300 sm:text-base"
                 >
                   {paragraph}
                 </p>
@@ -37,16 +37,16 @@ export function About() {
                 <TiltCard
                   key={item.label}
                   maxTilt={5}
-                  spotlightColor="rgba(255, 255, 255, 0.07)"
+                  spotlightColor="rgba(139, 92, 246, 0.16)"
                 >
-                  <div className="h-full rounded-xl border border-white/[0.08] bg-[#111113] p-4 transition-colors hover:border-white/[0.16] sm:p-5">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                  <div className="h-full rounded-2xl border border-white/[0.08] bg-[#0d0f17] p-4 transition-colors hover:border-violet-400/35 sm:p-5">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-slate-500">
                       {item.label}
                     </p>
-                    <p className="mt-2 text-lg font-semibold tracking-tight text-zinc-100 sm:text-xl">
+                    <p className="mt-2 text-lg font-semibold tracking-tight text-slate-100 sm:text-xl">
                       {item.value}
                     </p>
-                    <p className="mt-1 text-xs text-zinc-500">{item.detail}</p>
+                    <p className="mt-1 text-xs text-slate-400">{item.detail}</p>
                   </div>
                 </TiltCard>
               ))}
@@ -55,7 +55,7 @@ export function About() {
 
           <Reveal delay={0.12} className="lg:col-span-6">
             <div className="lg:sticky lg:top-24">
-              <p className="mb-3 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+              <p className="mb-3 font-mono text-[11px] uppercase tracking-wider text-slate-500">
                 Interactive Shell · Click commands below
               </p>
               <DeveloperTerminal />

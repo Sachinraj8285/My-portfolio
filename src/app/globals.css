@@ -1,15 +1,17 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #09090b;
-  --color-surface: #111113;
-  --color-surface-elevated: #18181b;
-  --color-foreground: #fafafa;
-  --color-muted: #a1a1aa;
-  --color-subtle: #71717a;
-  --color-accent: #10b981;
+  --color-background: #06070a;
+  --color-surface: #0d0f17;
+  --color-surface-elevated: #121624;
+  --color-foreground: #f4f6fb;
+  --color-muted: #9ca3b8;
+  --color-subtle: #6b7280;
+  --color-electric: #3b82f6;
+  --color-violet: #8b5cf6;
+  --color-cyan: #22d3ee;
   --color-border-subtle: rgba(255, 255, 255, 0.08);
-  --color-border-strong: rgba(255, 255, 255, 0.16);
+  --color-border-strong: rgba(59, 130, 246, 0.35);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
@@ -17,15 +19,15 @@
 
 @layer base {
   html {
-    background-color: #09090b;
-    color: #fafafa;
+    background-color: #06070a;
+    color: #f4f6fb;
     scroll-behavior: smooth;
     color-scheme: dark;
   }
 
   body {
-    background-color: #09090b;
-    color: #fafafa;
+    background-color: #06070a;
+    color: #f4f6fb;
     font-family: var(--font-sans);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -33,23 +35,40 @@
   }
 
   ::selection {
-    background-color: rgba(16, 185, 129, 0.28);
-    color: #fafafa;
+    background-color: rgba(139, 92, 246, 0.32);
+    color: #f4f6fb;
   }
+}
+
+.text-gradient-futuristic {
+  background: linear-gradient(120deg, #60a5fa 0%, #a78bfa 52%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .bg-subtle-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
 .hero-radial {
-  background: radial-gradient(
-    ellipse 60% 45% at 50% -10%,
-    rgba(255, 255, 255, 0.08),
-    rgba(16, 185, 129, 0.04) 45%,
-    transparent 75%
-  );
+  background:
+    radial-gradient(
+      ellipse 52% 45% at 18% 12%,
+      rgba(59, 130, 246, 0.16),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 48% 45% at 82% 20%,
+      rgba(139, 92, 246, 0.18),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 40% 35% at 55% 65%,
+      rgba(34, 211, 238, 0.07),
+      transparent 70%
+    );
 }

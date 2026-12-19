@@ -10,7 +10,7 @@ import "./globals.css";
 export const metadata: Metadata = siteMetadata;
 
 export const viewport: Viewport = {
-  themeColor: "#09090b",
+  themeColor: "#06070a",
   colorScheme: "dark",
 };
 
@@ -21,7 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen bg-[#09090b] text-[#fafafa] antialiased">
+      <body className="min-h-screen bg-[#06070a] text-[#f4f6fb] antialiased">
         <MotionProvider>
           <ScrollProgress />
           <div className="flex min-h-screen flex-col">

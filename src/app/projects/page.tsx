@@ -7,8 +7,7 @@ import { ProjectsGrid } from "@/components/sections/ProjectsGrid";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description:
-    "Selected full-stack applications, backend systems, and open-source tools.",
+  description: "Featured projects, screenshots, GitHub repositories, and live demos.",
 };
 
 export default function ProjectsPage() {
@@ -17,17 +16,17 @@ export default function ProjectsPage() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Link
           href="/"
-          className="mb-10 inline-flex items-center gap-2 font-mono text-xs text-zinc-400 transition-colors hover:text-zinc-100"
+          className="mb-10 inline-flex items-center gap-2 font-mono text-xs text-slate-400 transition-colors hover:text-cyan-300"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back home</span>
         </Link>
 
         <SectionHeading
-          index="01"
+          index="05"
           label="Archive"
-          title="All projects & case studies."
-          description="A closer look at the products, backend infrastructure, and developer tools I have shipped."
+          title="All projects & details."
+          description="Company SaaS/CRM work and personal projects. Replace placeholders in src/data/projects.ts anytime."
           className="mb-12"
         />
 
